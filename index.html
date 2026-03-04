@@ -6,222 +6,292 @@
     <title>심인 차시 기록장</title>
     <style>
         :root {
-            --jg-purple: #5D2A42; /* 진각종의 경건한 자색 */
-            --jg-gold: #C5A059;   /* 금색 포인트 */
-            --wood-dark: #3E2723; /* 저금통 목재 느낌 */
-            --bg-light: #F5F5F0;  /* 한지 느낌의 배경색 */
+            --jg-purple: #5D2A42;
+            --jg-gold: #C5A059;
+            --wood-dark: #3E2723;
+            --bg-light: #F8F7F2;
         }
 
+        * { box-sizing: border-box; }
         body {
             margin: 0;
             padding: 0;
             background-color: var(--bg-light);
-            font-family: 'Pretendard', sans-serif;
+            font-family: 'Pretendard', -apple-system, sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
-            height: 100vh;
-            overflow: hidden;
+            min-height: 100vh;
             color: var(--jg-purple);
         }
 
         header {
-            margin-top: 30px;
+            padding: 20px;
             text-align: center;
-        }
-
-        header h1 { font-size: 1.5rem; letter-spacing: 2px; }
-
-        /* 저금통 디자인 */
-        .shimine-box-container {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
             width: 100%;
         }
 
-        .shimine-box {
-            width: 200px;
-            height: 220px;
-            background: var(--wood-dark);
-            border: 4px solid var(--jg-gold);
-            border-radius: 10px;
-            position: relative;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        header h1 { font-size: 1.4rem; margin: 5px 0; letter-spacing: 1px; }
+        header p { font-size: 0.9rem; opacity: 0.8; margin: 0; }
+
+        /* 메인 컨테이너 */
+        .container {
+            width: 100%;
+            max-width: 500px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
+            padding: 10px;
+            gap: 20px;
         }
 
-        /* 저금통 투입구 */
-        .slot {
-            width: 100px;
-            height: 10px;
-            background: #1a1110;
-            border-radius: 5px;
-            position: absolute;
-            top: 30px;
-        }
-
-        .box-label {
-            color: var(--jg-gold);
-            font-size: 0.9rem;
-            margin-top: 40px;
-            border: 1px solid var(--jg-gold);
-            padding: 5px 10px;
-        }
-
-        /* 하단 금액 버튼 (머니 트레이) */
-        .money-tray {
+        /* 통계 요약 */
+        .summary-card {
+            width: 90%;
             background: white;
-            width: 100%;
-            padding: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-around;
+            border: 1px solid #eee;
+        }
+        .summary-item { text-align: center; }
+        .summary-item small { font-size: 0.7rem; display: block; margin-bottom: 5px; }
+        .summary-item b { font-size: 1.1rem; color: var(--jg-purple); }
+
+        /* 저금통 영역 */
+        .box-section {
+            position: relative;
+            padding: 40px 0;
+        }
+        .shimine-box {
+            width: 160px;
+            height: 180px;
+            background: var(--wood-dark);
+            border: 3px solid var(--jg-gold);
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
             display: flex;
             justify-content: center;
-            gap: 15px;
-            border-top: 2px solid var(--jg-gold);
-            box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+        }
+        .slot {
+            width: 80px;
+            height: 6px;
+            background: #1a1110;
+            margin-top: 25px;
+            border-radius: 3px;
+        }
+        .box-text {
+            position: absolute;
+            bottom: 20px;
+            color: var(--jg-gold);
+            font-size: 0.8rem;
+            border: 1px solid var(--jg-gold);
+            padding: 3px 8px;
         }
 
-        .money {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
+        /* 입력 폼 */
+        .input-area {
+            width: 90%;
             display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
+            flex-direction: column;
+            gap: 10px;
+        }
+        #memo-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        #memo-input:focus { border-color: var(--jg-purple); }
+
+        /* 금액 선택 */
+        .money-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            width: 100%;
+        }
+        .btn-money {
+            padding: 12px 5px;
+            border: none;
+            border-radius: 8px;
             font-weight: bold;
             font-size: 0.8rem;
-            transition: transform 0.2s;
-            user-select: none;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.1s;
+            background: white;
+            border: 1px solid #ddd;
         }
+        .btn-money:active { transform: scale(0.95); }
+        .btn-coin { background: #f0f0f0; }
+        .btn-1000 { background: #E8F5E9; color: #2E7D32; }
+        .btn-10000 { background: #E3F2FD; color: #1565C0; }
 
-        .coin { background: #E0E0E0; border: 2px solid #BDBDBD; }
-        .bill { border-radius: 5px; width: 80px; height: 50px; color: white; }
-        .b1000 { background: #A5D6A7; }
-        .b5000 { background: #FFCC80; }
-        .b10000 { background: #90CAF9; }
-
-        .money:active { transform: scale(0.9); }
-
-        /* 통계 영역 */
-        .stats {
-            position: absolute;
-            top: 100px;
-            right: 20px;
-            background: rgba(255,255,255,0.8);
-            padding: 15px;
-            border-radius: 10px;
-            border-left: 5px solid var(--jg-purple);
-            font-size: 0.9rem;
+        /* 상세 리스트 */
+        .history-section {
+            width: 90%;
+            margin-top: 10px;
+            margin-bottom: 50px;
         }
+        .history-title { font-size: 1rem; margin-bottom: 10px; display: block; border-bottom: 2px solid var(--jg-gold); padding-bottom: 5px; }
+        .history-list { list-style: none; padding: 0; margin: 0; }
+        .history-item {
+            background: white;
+            margin-bottom: 8px;
+            padding: 12px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .history-info { display: flex; flex-direction: column; }
+        .history-memo { font-size: 0.75rem; color: #666; margin-top: 3px; }
+        .history-date { font-size: 0.7rem; opacity: 0.5; }
 
-        /* 애니메이션용 가상 화폐 */
-        .falling-money {
+        /* 애니메이션 가상 화폐 */
+        .ani-money {
             position: absolute;
             pointer-events: none;
-            z-index: 10;
-            transition: all 0.6s cubic-bezier(0.5, 0, 0.5, 1);
+            z-index: 100;
+            transition: all 0.5s ease-in;
+            font-weight: bold;
+            color: var(--jg-purple);
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <p>심인(心印)을 닦는 마음</p>
-        <h1>차시(差施) 기록장</h1>
-    </header>
+<header>
+    <p>나의 일상 수행 기록</p>
+    <h1>차시(差施) 기록장</h1>
+</header>
 
-    <div class="stats" id="stats">
-        <div>오늘의 차시: <span id="today-count">0</span>회</div>
-        <div>누적 공덕액: <span id="total-amount">0</span>원</div>
-        <button onclick="clearData()" style="margin-top:10px; font-size:10px;">기록 초기화</button>
-    </div>
-
-    <div class="shimine-box-container">
-        <div class="shimine-box" id="target-box">
-            <div class="slot"></div>
-            <div class="box-label">차시함(差施函)</div>
+<div class="container">
+    <div class="summary-card">
+        <div class="summary-item">
+            <small>오늘 횟수</small>
+            <b id="today-count">0</b>
+        </div>
+        <div class="summary-item">
+            <small>누적 공덕액</small>
+            <b id="total-amount">0</b>
         </div>
     </div>
 
-    <div class="money-tray">
-        <div class="money coin" onclick="handleChasi(100, 'coin')">100</div>
-        <div class="money coin" onclick="handleChasi(500, 'coin')">500</div>
-        <div class="money bill b1000" onclick="handleChasi(1000, 'bill')">1,000</div>
-        <div class="money bill b10000" onclick="handleChasi(10000, 'bill')">10,000</div>
+    <div class="box-section">
+        <div class="shimine-box" id="main-box">
+            <div class="slot"></div>
+            <div class="box-text">차시함</div>
+        </div>
     </div>
 
-    <script>
-        // 초기 데이터 로드
-        let chasiLog = JSON.parse(localStorage.getItem('myChasiLog')) || [];
+    <div class="input-area">
+        <input type="text" id="memo-input" placeholder="어떤 마음으로 차시하시나요? (예: 감사, 참회)" maxlength="20">
+        <div class="money-grid">
+            <button class="btn-money btn-coin" onclick="addChasi(100)">100</button>
+            <button class="btn-money btn-coin" onclick="addChasi(500)">500</button>
+            <button class="btn-money btn-1000" onclick="addChasi(1000)">1,000</button>
+            <button class="btn-money btn-10000" onclick="addChasi(10000)">10,000</button>
+        </div>
+    </div>
 
-        function updateDisplay() {
-            const total = chasiLog.reduce((sum, item) => sum + item.amount, 0);
-            const today = new Date().toLocaleDateString();
-            const todayCount = chasiLog.filter(item => new Date(item.timestamp).toLocaleDateString() === today).length;
+    <div class="history-section">
+        <span class="history-title">최근 수행 기록</span>
+        <ul id="history-list" class="history-list">
+            </ul>
+        <button onclick="clearAll()" style="width:100%; background:none; border:none; color:#999; font-size:0.7rem; margin-top:20px; text-decoration:underline;">기록 전체 삭제</button>
+    </div>
+</div>
 
-            document.getElementById('total-amount').innerText = total.toLocaleString();
-            document.getElementById('today-count').innerText = todayCount;
+<script>
+    let chasiLog = JSON.parse(localStorage.getItem('myChasiLog')) || [];
+
+    function updateUI() {
+        // 통계 업데이트
+        const total = chasiLog.reduce((sum, item) => sum + item.amount, 0);
+        const todayStr = new Date().toLocaleDateString();
+        const todayCount = chasiLog.filter(item => new Date(item.timestamp).toLocaleDateString() === todayStr).length;
+
+        document.getElementById('total-amount').innerText = total.toLocaleString() + "원";
+        document.getElementById('today-count').innerText = todayCount + "회";
+
+        // 리스트 업데이트 (최신순 10개만)
+        const listHtml = chasiLog.slice().reverse().slice(0, 10).map(item => `
+            <li class="history-item">
+                <div class="history-info">
+                    <b>${item.amount.toLocaleString()}원 차시</b>
+                    <span class="history-memo">${item.memo || '일념(一念)으로 바칩니다'}</span>
+                    <span class="history-date">${new Date(item.timestamp).toLocaleString()}</span>
+                </div>
+                <div style="color: var(--jg-gold)">🙏</div>
+            </li>
+        `).join('');
+        
+        document.getElementById('history-list').innerHTML = listHtml || '<p style="text-align:center; font-size:0.8rem; opacity:0.5;">기록된 수행이 없습니다.</p>';
+    }
+
+    function addChasi(amount) {
+        const memo = document.getElementById('memo-input').value;
+        
+        const newEntry = {
+            id: Date.now(),
+            amount: amount,
+            memo: memo,
+            timestamp: new Date().toISOString()
+        };
+
+        chasiLog.push(newEntry);
+        localStorage.setItem('myChasiLog', JSON.stringify(chasiLog));
+
+        // 애니메이션 효과
+        playAnimation(amount);
+        
+        // 입력창 초기화
+        document.getElementById('memo-input').value = '';
+        
+        setTimeout(updateUI, 500);
+    }
+
+    function playAnimation(text) {
+        const el = document.createElement('div');
+        el.className = 'ani-money';
+        el.innerText = text.toLocaleString() + '원';
+        
+        // 입력창 위치 근처에서 시작
+        el.style.left = '50%';
+        el.style.bottom = '150px';
+        el.style.transform = 'translateX(-50%)';
+        
+        document.body.appendChild(el);
+
+        // 저금통으로 날아가는 모션
+        setTimeout(() => {
+            el.style.bottom = '55%';
+            el.style.opacity = '0';
+            el.style.transform = 'translateX(-50%) scale(0.5)';
+        }, 50);
+
+        setTimeout(() => el.remove(), 600);
+    }
+
+    function clearAll() {
+        if(confirm("모든 신행 기록을 지우시겠습니까?")) {
+            chasiLog = [];
+            localStorage.removeItem('myChasiLog');
+            updateUI();
         }
+    }
 
-        function handleChasi(amount, type) {
-            // 1. 데이터 저장
-            const newEntry = {
-                id: Date.now(),
-                amount: amount,
-                timestamp: new Date().toISOString()
-            };
-            chasiLog.push(newEntry);
-            localStorage.setItem('myChasiLog', JSON.stringify(chasiLog));
+    // 초기 실행
+    updateUI();
+</script>
 
-            // 2. 애니메이션 효과
-            createAnimation(type, amount);
-
-            // 3. UI 업데이트
-            setTimeout(updateDisplay, 600);
-        }
-
-        function createAnimation(type, text) {
-            const animDiv = document.createElement('div');
-            animDiv.className = `falling-money ${type === 'coin' ? 'money coin' : 'money bill'}`;
-            if(text === 1000) animDiv.classList.add('b1000');
-            if(text === 10000) animDiv.classList.add('b10000');
-            
-            animDiv.innerText = text.toLocaleString();
-            
-            // 시작 위치 (하단 트레이 근처)
-            animDiv.style.left = '50%';
-            animDiv.style.bottom = '100px';
-            animDiv.style.transform = 'translateX(-50%)';
-            
-            document.body.appendChild(animDiv);
-
-            // 저금통으로 날아가는 애니메이션
-            setTimeout(() => {
-                animDiv.style.left = '50%';
-                animDiv.style.bottom = '50%';
-                animDiv.style.transform = 'translateX(-50%) scale(0.1)';
-                animDiv.style.opacity = '0';
-            }, 50);
-
-            setTimeout(() => animDiv.remove(), 700);
-        }
-
-        function clearData() {
-            if(confirm("모든 수행 기록을 초기화하시겠습니까?")) {
-                chasiLog = [];
-                localStorage.removeItem('myChasiLog');
-                updateDisplay();
-            }
-        }
-
-        updateDisplay();
-    </script>
 </body>
 </html>
